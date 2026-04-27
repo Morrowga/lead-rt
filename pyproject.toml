@@ -1,0 +1,73 @@
+[project]
+name = "intent-dashboard-backend"
+version = "0.1.0"
+description = "Real-time buying intent dashboard — backend"
+requires-python = ">=3.11"
+dependencies = [
+  # ── Web framework ──────────────────────────────────────────────
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
+  "websockets>=13.0",
+
+  # ── Database ───────────────────────────────────────────────────
+  "sqlalchemy[asyncio]>=2.0.36",
+  "asyncpg>=0.30",
+  "psycopg[binary]>=3.2",          # sync driver for Alembic
+  "alembic>=1.14",
+  "pgvector>=0.3.6",
+
+  # ── Auth ───────────────────────────────────────────────────────
+  "passlib[bcrypt]>=1.7.4",
+  "pyjwt>=2.10",
+  "python-multipart>=0.0.20",      # for OAuth2 form login
+
+  # ── Validation / settings ──────────────────────────────────────
+  "pydantic>=2.10",
+  "pydantic-settings>=2.7",
+  "email-validator>=2.2",
+
+  # ── Anthropic ──────────────────────────────────────────────────
+  "anthropic>=0.40",
+
+  # ── HTTP client (for collectors) ───────────────────────────────
+  "httpx>=0.28",
+  "tenacity>=9.0",                 # retries with backoff
+
+  # ── Embeddings ─────────────────────────────────────────────────
+  "sentence-transformers>=3.3",    # local embeddings (default)
+
+  # ── Misc ───────────────────────────────────────────────────────
+  "structlog>=24.4",               # structured logging
+  "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3",
+  "pytest-asyncio>=0.25",
+  "httpx>=0.28",
+  "ruff>=0.8",
+  "mypy>=1.13",
+]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "W"]
+ignore = ["E501"]                   # let formatter handle long lines
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

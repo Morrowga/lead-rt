@@ -1,0 +1,90 @@
+# ─── Secrets ──────────────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# ─── Python ───────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+
+# Type checkers / linters
+.mypy_cache/
+.ruff_cache/
+.dmypy.json
+
+# ─── Node / Next.js (frontend, coming soon) ───────────────────────────
+node_modules/
+.next/
+out/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+
+# Package manager logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ─── Editors ──────────────────────────────────────────────────────────
+.vscode/
+!.vscode/settings.json.example
+.idea/
+*.swp
+*.swo
+*~
+
+# ─── macOS ────────────────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# ─── Docker / data ────────────────────────────────────────────────────
+# Postgres data lives in a Docker named volume; nothing to ignore on disk.
+# But if anyone runs ad-hoc dumps, keep them out of the repo:
+*.dump
+*.sql.gz
+dumps/
+
+# ─── Project-specific ─────────────────────────────────────────────────
+# Sentence-transformers downloads ~100MB of model weights to ~/.cache,
+# but if anyone configures a local model dir, ignore it:
+models/
+.cache/
+
+# Logs
+*.log
+logs/
+
+# Alembic temp files
+*.bak
